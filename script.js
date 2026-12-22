@@ -1,34 +1,36 @@
 import * as gameLogic from './game_logic.js';
+// Resuable Functions
+function removeClass(classToSelect, classToRmv) {
+    const allElements = document.querySelectorAll(classToSelect);
+    for (const elem of allElements) {
+        elem.classList.remove(classToRmv);
+    }
+} // Should also work if only one or none elements have classToSelect
+// Fill in the sudoku grid based on the current grid array
 for (let i = 0; i < gameLogic.ROWS; i++) {
+    // Create each row
+    const row = document.createElement('div');
+    row.className = 'sudoku row';
+    row.id = `row-${i + 1}`;
+    document.getElementById('grid')?.appendChild(row);
+    // Create the cells in each row
     for (let j = 0; j < gameLogic.COLS; j++) {
-        const cell = document.querySelector(`.row-${i + 1} .col-${j + 1}`);
-        if (!cell) {
-            throw new Error(`Cell somehow not found for row ${i + 1}, col ${j + 1}`);
-        }
+        const cell = document.createElement('div');
+        cell.className = `sudoku cell col-${j + 1}`;
+        cell.id = `cell-${i * 9 + j + 1}`;
         cell.innerHTML = gameLogic.testGrid[i][j] === gameLogic.EMPTY_CELL ? '' : `${gameLogic.testGrid[i][j].toString()}`;
+        document.getElementById(`row-${i + 1}`)?.appendChild(cell);
     }
 }
-// 1. When empty cell selected, make that cell slightly darker
-// 1.1 If number 1-9 entered when empty cell selected, fill cell with that number
-// 1.2 Write code for error checking (no 0s allowed, if wrong number make it red font, if right make it different font than given #s)
-// 2.1 When filled cell selected, make that cell and all other cells in its row, column, and box slightly darker
-// 2.2 OR make all other cells with that number slightly darker
-// Step 1
-/*document.addEventListener('click', function(event) {
-        var cellDiv = document.querySelector('cell');
-        if (cellDiv) {
-            var clickedCell = cellDiv.contains(event.target);
-        }
-    }
-)*/
+// Player selects cell
 function changeSelectedCellBg(cell) {
     // If empty cell, just change bg of that cell
     // else, change bg of every cell with that same number
     // TEMP: Just change bg of that cell
-    cell.style.backgroundColor = window.getComputedStyle(document.body).getPropertyValue('--selected-cell');
+    cell.classList.add('cellSelected');
 }
 document.getElementById('grid')?.addEventListener('click', function (event) {
-    let cell = event?.target; // With TS you need to specify what type of element event.target is (type assertion)
-    changeSelectedCellBg(cell);
+    removeClass('.cell', 'cellSelected');
+    let clickedCell = event?.target; // With TS you need to specify what type of element event.target is (type assertion)
+    changeSelectedCellBg(clickedCell);
 });
-console.log("test");
