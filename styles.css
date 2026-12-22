@@ -1,3 +1,7 @@
+:root {
+    --border-color: #4f0101;
+}
+
 h1 {
     font-size: 30px;
 }
@@ -15,18 +19,38 @@ h1 {
     align-items: center; /* btwn left and right */
     aspect-ratio: 1 / 1;
     margin: auto; /* center grid horizontally */
+    border: 3px solid var(--border-color);
 }
 
 .row {
     display: flex;
     flex-direction: row; /* columns arranged horizontally */
     width: 100%;
+    /*border: 2px solid red; /* TEMP */
 }
 
 .cell {
     border: 1px solid black;
     aspect-ratio: 1 / 1;
+    display: flex; /* just to center numbers inside cells easier */
     justify-content: center;
     align-items: center;
+    text-align: center;
     width: 100%;
+    container-type: size;
+}
+
+.row-3, .row-6 {
+    border-bottom: 4px solid var(--border-color);
+}
+.col-3, .col-6 {
+    border-right: 4px solid var(--border-color);
+}
+.col-4, .col-7 {
+    border-left: none;
+}
+
+.cell p {
+    /*border: 2px solid green;*/
+    font-size: 40cqw; /* % the width of the cell*/
 }
