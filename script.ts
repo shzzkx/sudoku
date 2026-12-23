@@ -1,8 +1,11 @@
 // TEMP for debugging: document.getElementById('temp-for-debugging')?.classList.add('cellSelected');
 
 import * as gameLogic from './game_logic.js';
+import * as solutions from './solutions.js';
 
 const validInputs : string[] = ['1', '2', '3', '4', '5', '6', '7', '8', '9']
+
+const solutionGrid = solutions.generateSolutionGrid();
 
 // Resuable Functions
 function removeClass(classToSelect:string, classToRmv:string) : void {
@@ -92,6 +95,13 @@ document.body.addEventListener('keydown', function(event:KeyboardEvent) {
         clickedCell.innerHTML = '';
     }
 });
+
+// TEMP for debugging
+let debugDiv = <HTMLElement>document.getElementById('debug');
+console.log(debugDiv);
+debugDiv.innerHTML = gameLogic.testGrid as unknown as string;
+debugDiv.innerHTML = 'testing!';
+
 
 /* TODOS:
 -> Major

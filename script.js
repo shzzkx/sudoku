@@ -84,3 +84,25 @@ document.body.addEventListener('keydown', function (event) {
         clickedCell.innerHTML = '';
     }
 });
+// TEMP for debugging
+let debugDiv = document.getElementById('debug');
+console.log(debugDiv);
+debugDiv.innerHTML = gameLogic.testGrid;
+debugDiv.innerHTML = 'testing!';
+/* TODOS:
+-> Major
+-----> Generate randomised sudoku grid
+        - must include both solution grid and grid of only fixed cells
+        - user can click random button at end to generate new one
+-----> BEFORE SHIPPING:
+        - when puzzle solved, 'you win' pop up appears
+        - Solve button that solves the puzzle for you
+
+-> Minor
+-----> change cell input text from arbitrary colors to root colors
+
+
+Formatting stuff:
+--> Put solution grid and current grid generation in solutions.ts
+--> Maybe get rid of gameLogic.ts entirely
+*/ 

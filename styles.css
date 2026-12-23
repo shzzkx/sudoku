@@ -73,9 +73,10 @@ h1 {
 
 
 /* Temp class for debugging */
-.debug {
+#debug {
     border: 5 px solid pink;
-    background-color: green;
+    background-color: gray;
     height: 300px; 
     width: 300px;
+    color: black;
 }

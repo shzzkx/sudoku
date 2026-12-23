@@ -1,9 +1,87 @@
-export const solutionGrid = [[7, 5, 4, 2, 3, 1, 9, 6, 8],
-    [9, 8, 6, 7, 4, 5, 2, 1, 3],
-    [3, 2, 1, 9, 6, 8, 4, 5, 7],
-    [4, 3, 5, 1, 7, 2, 8, 9, 6],
-    [6, 1, 9, 8, 5, 4, 7, 3, 2],
-    [2, 7, 8, 3, 9, 6, 1, 4, 5],
-    [5, 4, 7, 6, 2, 9, 3, 8, 1],
-    [8, 9, 2, 5, 1, 3, 6, 7, 4],
-    [1, 6, 3, 4, 8, 7, 5, 2, 9]];
+// Basic globals for grid
+const ROWS = 9;
+const COLS = 9;
+const EMPTY_CELL = 0;
+let validInputs = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+// Globals for which game mode the user is in; number represents how many empty cells in the grid
+/*const EASY_MODE = 10;
+const MEDIUM_MODE = 20;
+const HARD_MODE = 30;*/ //TODO: Put this (and func generating board) in separate file
+function randomValidInput() {
+    let randomVal = Math.floor(Math.random() * (9)); // Generates from 0-1, then scales by 9 for 0-9, then floors so no decimals
+    return validInputs[randomVal];
+}
+function randomValidIndex() {
+    return Math.floor(Math.random() * 9);
+}
+// Fischer-Yates shuffle method
+function shuffleArray() {
+    let originalIndex = validInputs.length;
+    while (originalIndex !== 0) {
+        originalIndex--;
+        let randomIndex = randomValidIndex();
+        [validInputs[originalIndex], validInputs[randomIndex]] = [validInputs[randomIndex], validInputs[originalIndex]];
+    }
+}
+function checkValidEntry(solutionGrid, num, row, col) {
+    // Check if col conflict
+    for (let i = 0; i < ROWS; i++) {
+        if (solutionGrid[i][col] === num && i !== row) {
+            return false;
+        }
+    }
+    // Check if column conflict
+    for (let j = 0; j < COLS; j++) {
+        if (solutionGrid[row][j] === num && j !== col) {
+            return false;
+        }
+    }
+    // Check if box conflict
+    let boxRowStart = row - (row) % 3;
+    let boxColStart = col - (col) % 3;
+    for (let i = 0; i < 3; i++) {
+        if (boxRowStart !== row) {
+            for (let j = 0; j < 3; j++) {
+                if (solutionGrid[boxRowStart][boxColStart] === num && boxColStart !== col)
+                    return false;
+                boxColStart++;
+            }
+        }
+        boxRowStart++;
+    }
+    return true;
+}
+function generateSolutionGrid() {
+    // Fill solution grid array with empty cell values
+    let solutionGrid = [[]];
+    for (let i = 0; i < ROWS; i++) {
+        for (let j = 0; j < COLS; j++) {
+            solutionGrid[i][j] = -1;
+        }
+    }
+    let currentIndex;
+    // Put in random values from 1-9 one box at a time
+    for (let i = 0; i < ROWS; i++) {
+        for (let j = 0; j < COLS; j++) {
+            shuffleArray();
+            currentIndex = 0;
+            solutionGrid[i][j] = validInputs[currentIndex];
+            if (!checkValidEntry(solutionGrid, validInputs[currentIndex], i, j)) {
+                solutionGrid[i][j] = EMPTY_CELL;
+                currentIndex++;
+                solutionGrid[i][j] = validInputs[currentIndex];
+                if (currentIndex >= 9) { // Will get rid of this once I make sure logic is right
+                    console.log('Error!!');
+                    break;
+                }
+            }
+        }
+    }
+    validInputs = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+    return solutionGrid;
+}
+/*function generateFixedGrid(solutionGrid:number[][]) : number[][] {
+    //
+}*/
+generateSolutionGrid;
+export const solutionGrid = generateSolutionGrid();
