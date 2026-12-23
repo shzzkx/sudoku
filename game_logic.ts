@@ -1,4 +1,3 @@
-import { solutionGrid } from './solutions.js';
 
 // Basic globals for grid
 const ROWS = 9;
@@ -11,7 +10,7 @@ const HARD_MODE = 30;*/ //TODO: Put this (and func generating board) in separate
 
 let currentGrid: number[][] = Array(ROWS).fill(Array(COLS).fill(EMPTY_CELL));
 
-let testGrid = solutionGrid;
+let testGrid = [];
 
 function isValidMove(row: number, col: number, num: number): boolean {
     if (currentGrid[row][col]!==EMPTY_CELL) {

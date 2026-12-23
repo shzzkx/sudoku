@@ -1,11 +1,17 @@
 // TEMP for debugging: document.getElementById('temp-for-debugging')?.classList.add('cellSelected');
 
-import * as gameLogic from './game_logic.js';
 import * as solutions from './solutions.js';
 
+// Basic grid consts
+const ROWS = 9;
+const COLS = 9;
+const EMPTY_CELL = 0;
 const validInputs : string[] = ['1', '2', '3', '4', '5', '6', '7', '8', '9']
+// Difficulty level consts
+const EASY_MODE = 10;
 
 const solutionGrid = solutions.generateSolutionGrid();
+const currentGrid = solutions.generateStarterGrid(solutionGrid, EASY_MODE);
 
 // Resuable Functions
 function removeClass(classToSelect:string, classToRmv:string) : void {
@@ -30,23 +36,23 @@ function getNumbersFromString(str:string) : number {
 
 
 // Fill in the sudoku grid based on the current grid array
-for (let i = 0; i < gameLogic.ROWS; i++) {
+for (let i = 0; i < ROWS; i++) {
     // Create each row
     const row = document.createElement('div');
     row.className = 'sudoku row';
     row.id = `row-${i+1}`;
     document.getElementById('grid')?.appendChild(row);
     // Create the cells in each row
-    for (let j = 0; j < gameLogic.COLS; j++) {
+    for (let j = 0; j < COLS; j++) {
         const cell = document.createElement('div');
         cell.className = `sudoku cell col-${j+1}`;
         cell.id = `cell-${i * 9 + j + 1}`;
-        if (gameLogic.testGrid[i][j] === gameLogic.EMPTY_CELL) {
+        if (currentGrid[i][j] === EMPTY_CELL) {
             cell.innerHTML = '';
             cell.classList.add('unfixed-cell');
         }
         else {
-            cell.innerHTML = `${gameLogic.testGrid[i][j].toString()}`;
+            cell.innerHTML = `${currentGrid[i][j].toString()}`;
             cell.classList.add('fixed-cell');
         }
         document.getElementById(`row-${i+1}`)?.appendChild(cell);
@@ -71,7 +77,7 @@ function enterNumber(cell:HTMLElement, num:string) : void {
     const col : number = cellIdNumerical % 9 - 1;
     const row : number = (cellIdNumerical - cellIdNumerical % 9 ) / 9;
     // Check if number enetered matches solution grid, color gray if so, red if not
-    if (gameLogic.solutionGrid[row][col] == num as unknown as number) {
+    if (solutionGrid[row][col] == num as unknown as number) {
         cell.style.color = 'gray';
     }
     else {
@@ -99,7 +105,6 @@ document.body.addEventListener('keydown', function(event:KeyboardEvent) {
 // TEMP for debugging
 let debugDiv = <HTMLElement>document.getElementById('debug');
 console.log(debugDiv);
-debugDiv.innerHTML = gameLogic.testGrid as unknown as string;
 debugDiv.innerHTML = 'testing!';
 
 

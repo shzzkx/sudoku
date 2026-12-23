@@ -56,6 +56,10 @@ function checkValidEntry(solutionGrid:number[][], num:number, row:number, col:nu
     return true;
 }
 
+function checkUniqueSol(grid:number[][]) : boolean {
+    return true; // TEMP
+}
+
 export function generateSolutionGrid() : number[][] {
     // Fill solution grid array with empty cell values
     let solutionGrid : number[][] = [[]];
@@ -86,6 +90,25 @@ export function generateSolutionGrid() : number[][] {
     return solutionGrid;
 }
 
-/*function generateFixedGrid(solutionGrid:number[][]) : number[][] {
-    //
-}*/
+
+export function generateStarterGrid(solutionGrid:number[][], difficulty:number) : number[][] {
+    let currentGrid = solutionGrid;
+
+    // Remove however many cells specified in difficulty
+    for (let i = 0; i < difficulty; i++) {
+        // Remove random number
+        let removeRow:number = randomValidIndex();
+        let removeCol:number = randomValidIndex();
+        currentGrid[removeRow][removeCol] = EMPTY_CELL;
+
+        // Check if sudoku still solveable
+        if (!checkUniqueSol(currentGrid)) {
+            currentGrid[removeRow][removeCol] = solutionGrid[removeRow][removeCol];
+        }
+    }
+
+    // Maybe: add check where if number put back 81 times, return grid
+    // Maybe: make recursive function
+
+    return currentGrid;
+}

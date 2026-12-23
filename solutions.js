@@ -51,7 +51,7 @@ function checkValidEntry(solutionGrid, num, row, col) {
     }
     return true;
 }
-function generateSolutionGrid() {
+export function generateSolutionGrid() {
     // Fill solution grid array with empty cell values
     let solutionGrid = [[]];
     for (let i = 0; i < ROWS; i++) {
@@ -83,5 +83,3 @@ function generateSolutionGrid() {
 /*function generateFixedGrid(solutionGrid:number[][]) : number[][] {
     //
 }*/
-generateSolutionGrid;
-export const solutionGrid = generateSolutionGrid();

@@ -1,6 +1,8 @@
 // TEMP for debugging: document.getElementById('temp-for-debugging')?.classList.add('cellSelected');
 import * as gameLogic from './game_logic.js';
+import * as solutions from './solutions.js';
 const validInputs = ['1', '2', '3', '4', '5', '6', '7', '8', '9'];
+const solutionGrid = solutions.generateSolutionGrid();
 // Resuable Functions
 function removeClass(classToSelect, classToRmv) {
     const allElements = document.querySelectorAll(classToSelect);
@@ -62,7 +64,7 @@ function enterNumber(cell, num) {
     const col = cellIdNumerical % 9 - 1;
     const row = (cellIdNumerical - cellIdNumerical % 9) / 9;
     // Check if number enetered matches solution grid, color gray if so, red if not
-    if (gameLogic.solutionGrid[row][col] == num) {
+    if (solutionGrid[row][col] == num) {
         cell.style.color = 'gray';
     }
     else {
