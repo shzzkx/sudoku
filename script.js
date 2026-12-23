@@ -57,14 +57,14 @@ document.getElementById('grid')?.addEventListener('click', function (event) {
     let clickedCell = event?.target; // With TS you need to specify what type of element event.target is (type assertion)
     changeSelectedCellBg(clickedCell);
 });
-/* Note: Currently only detecting if keyboard pressed on unfixed cell.
-    In future, could listen on fixed cell as well, and display pop-up saying 'You can't edit a fixed cell' or similar. */
-document.getElementById('cellSelected')?.addEventListener('keydown', function (event) {
+document.body.addEventListener('keydown', function (event) {
+    let clickedCell = document.getElementById('cellSelected');
     document.getElementById('temp-for-debugging')?.classList.add('cellSelected');
+    document.body.style.backgroundColor = 'red';
     if (validInputs.includes(event.key)) {
-        enterNumber(this, event.key);
+        enterNumber(clickedCell, event.key);
     }
     if (event.key === 'Backspace') {
-        this.innerHTML = '';
+        clickedCell.innerHTML = '';
     }
 });

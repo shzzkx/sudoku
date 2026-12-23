@@ -66,12 +66,13 @@ document.getElementById('grid')?.addEventListener('click', function(event) {
     changeSelectedCellBg(clickedCell);
 });
 
-document.getElementById('cellSelected')?.addEventListener('keydown', function(event:KeyboardEvent) {
+document.body.addEventListener('keydown', function(event:KeyboardEvent) {
+    let clickedCell = <HTMLElement> document.getElementById('cellSelected');
     document.getElementById('temp-for-debugging')?.classList.add('cellSelected');
     if (validInputs.includes(event.key)) {
-        enterNumber(this, event.key);
+        enterNumber(clickedCell, event.key);
     }
     if (event.key === 'Backspace') {
-        this.innerHTML = '';
+        clickedCell.innerHTML = '';
     }
 });
