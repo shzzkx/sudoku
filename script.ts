@@ -1,6 +1,6 @@
 // TEMP for debugging: document.getElementById('temp-for-debugging')?.classList.add('cellSelected');
 
-import * as solutions from './solutions.js';
+import * as gridGeneration from './grid_generation.js';
 
 // Basic grid consts
 const ROWS = 9;
@@ -10,8 +10,8 @@ const validInputs : string[] = ['1', '2', '3', '4', '5', '6', '7', '8', '9']
 // Difficulty level consts
 const EASY_MODE = 10;
 
-const solutionGrid = solutions.generateSolutionGrid();
-const currentGrid = solutions.generateStarterGrid(solutionGrid, EASY_MODE);
+const solutionGrid = gridGeneration.generateSolutionGrid();
+const currentGrid = gridGeneration.generateStarterGrid(solutionGrid, EASY_MODE);
 
 // Resuable Functions
 function removeClass(classToSelect:string, classToRmv:string) : void {

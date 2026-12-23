@@ -1,6 +1,6 @@
 
 // Basic globals for grid
-const ROWS = 9;
+/*const ROWS = 9;
 const COLS = 9;
 const EMPTY_CELL = 0;
 // Globals for which game mode the user is in; number represents how many empty cells in the grid
@@ -8,7 +8,7 @@ const EMPTY_CELL = 0;
 const MEDIUM_MODE = 20;
 const HARD_MODE = 30;*/ //TODO: Put this (and func generating board) in separate file
 
-let currentGrid: number[][] = Array(ROWS).fill(Array(COLS).fill(EMPTY_CELL));
+/*let currentGrid: number[][] = Array(ROWS).fill(Array(COLS).fill(EMPTY_CELL));
 
 let testGrid = [];
 
@@ -37,4 +37,4 @@ function isCorrectMove(row: number, col: number, num: number): boolean {
 }
 
 
-export { ROWS, COLS, EMPTY_CELL, currentGrid, testGrid, solutionGrid as solutionGrid, isValidMove, isCorrectMove }
+export { ROWS, COLS, EMPTY_CELL, currentGrid, testGrid, solutionGrid as solutionGrid, isValidMove, isCorrectMove }*/

@@ -1,8 +1,14 @@
 // TEMP for debugging: document.getElementById('temp-for-debugging')?.classList.add('cellSelected');
-import * as gameLogic from './game_logic.js';
-import * as solutions from './solutions.js';
+import * as gridGeneration from './grid_generation.js';
+// Basic grid consts
+const ROWS = 9;
+const COLS = 9;
+const EMPTY_CELL = 0;
 const validInputs = ['1', '2', '3', '4', '5', '6', '7', '8', '9'];
-const solutionGrid = solutions.generateSolutionGrid();
+// Difficulty level consts
+const EASY_MODE = 10;
+const solutionGrid = gridGeneration.generateSolutionGrid();
+const currentGrid = gridGeneration.generateStarterGrid(solutionGrid, EASY_MODE);
 // Resuable Functions
 function removeClass(classToSelect, classToRmv) {
     const allElements = document.querySelectorAll(classToSelect);
@@ -26,23 +32,23 @@ function getNumbersFromString(str) {
         return -1;
 }
 // Fill in the sudoku grid based on the current grid array
-for (let i = 0; i < gameLogic.ROWS; i++) {
+for (let i = 0; i < ROWS; i++) {
     // Create each row
     const row = document.createElement('div');
     row.className = 'sudoku row';
     row.id = `row-${i + 1}`;
     document.getElementById('grid')?.appendChild(row);
     // Create the cells in each row
-    for (let j = 0; j < gameLogic.COLS; j++) {
+    for (let j = 0; j < COLS; j++) {
         const cell = document.createElement('div');
         cell.className = `sudoku cell col-${j + 1}`;
         cell.id = `cell-${i * 9 + j + 1}`;
-        if (gameLogic.testGrid[i][j] === gameLogic.EMPTY_CELL) {
+        if (currentGrid[i][j] === EMPTY_CELL) {
             cell.innerHTML = '';
             cell.classList.add('unfixed-cell');
         }
         else {
-            cell.innerHTML = `${gameLogic.testGrid[i][j].toString()}`;
+            cell.innerHTML = `${currentGrid[i][j].toString()}`;
             cell.classList.add('fixed-cell');
         }
         document.getElementById(`row-${i + 1}`)?.appendChild(cell);
@@ -89,7 +95,6 @@ document.body.addEventListener('keydown', function (event) {
 // TEMP for debugging
 let debugDiv = document.getElementById('debug');
 console.log(debugDiv);
-debugDiv.innerHTML = gameLogic.testGrid;
 debugDiv.innerHTML = 'testing!';
 /* TODOS:
 -> Major
