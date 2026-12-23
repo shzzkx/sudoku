@@ -67,7 +67,7 @@ h1 {
 
 
 /* Classes for if a cell was clicked on by the user */
-.cellSelected {
+#cellSelected {
     background-color: var(--selected-cell);
 } 
 

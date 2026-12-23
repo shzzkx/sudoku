@@ -7,6 +7,12 @@ function removeClass(classToSelect, classToRmv) {
         elem.classList.remove(classToRmv);
     }
 } // Should also work if only one or none elements have classToSelect
+function removeId(classToSelect) {
+    const allElements = document.querySelectorAll(classToSelect);
+    for (const elem of allElements) {
+        elem.removeAttribute('id');
+    }
+}
 // Fill in the sudoku grid based on the current grid array
 for (let i = 0; i < gameLogic.ROWS; i++) {
     // Create each row
@@ -35,33 +41,30 @@ function changeSelectedCellBg(cell) {
     // If empty cell, just change bg of that cell
     // else, change bg of every cell with that same number
     // TEMP: Just change bg of that cell
-    cell.classList.add('cellSelected');
+    cell.id = 'cellSelected';
 }
 // Player inserts number into cell
 function enterNumber(cell, num) {
+    // Number is already from 1 to 9
     cell.innerHTML = num;
-    // check if matches solution grid
-    // if not, change color to red
-    // if yes, change color to cell color if not already there
+    // Check if number enetered matched solution grid
+    // If not, change color to red
+    // If so, change color to cell color, if not already cell color
 }
 document.getElementById('grid')?.addEventListener('click', function (event) {
-    removeClass('.cell', 'cellSelected'); // Query selector needs the '.' before the class name
+    //removeClass('.cell', 'cellSelected'); // Query selector needs the '.' before the class name
+    removeId('.cell');
     let clickedCell = event?.target; // With TS you need to specify what type of element event.target is (type assertion)
     changeSelectedCellBg(clickedCell);
 });
 /* Note: Currently only detecting if keyboard pressed on unfixed cell.
     In future, could listen on fixed cell as well, and display pop-up saying 'You can't edit a fixed cell' or similar. */
-let inputCell = document.querySelector('cellSelected');
-inputCell.addEventListener('keydown', function (event) {
+document.getElementById('cellSelected')?.addEventListener('keydown', function (event) {
     document.getElementById('temp-for-debugging')?.classList.add('cellSelected');
     if (validInputs.includes(event.key)) {
-        enterNumber(inputCell, event.key);
+        enterNumber(this, event.key);
     }
     if (event.key === 'Backspace') {
-        inputCell.innerHTML = '';
+        this.innerHTML = '';
     }
-});
-// TEMP
-document.addEventListener('keydown', function (event) {
-    document.getElementById('temp-for-debugging')?.classList.add('cellSelected');
 });
