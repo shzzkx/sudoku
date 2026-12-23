@@ -1,4 +1,4 @@
-import { solutionGrid } from './solutions.js';
+import { solutionGridTemp } from './solutions.js';
 
 // Basic globals for grid
 const ROWS = 9;
@@ -36,7 +36,7 @@ function isValidMove(row: number, col: number, num: number): boolean {
 function isCorrectMove(row: number, col: number, num: number): boolean {
     if (isValidMove(row, col, num) === false) return false;
     // Check if number can go in that row
-    if (solutionGrid[row][col] === num) {
+    if (solutionGridTemp[row][col] === num) {
         currentGrid[row][col] = num;
         console.log(`Correct.`);
         return true;
@@ -46,4 +46,4 @@ function isCorrectMove(row: number, col: number, num: number): boolean {
 }
 
 
-export { ROWS, COLS, EMPTY_CELL, currentGrid, testGrid, solutionGrid, isValidMove, isCorrectMove }
+export { ROWS, COLS, EMPTY_CELL, currentGrid, testGrid, solutionGridTemp as solutionGrid, isValidMove, isCorrectMove }
