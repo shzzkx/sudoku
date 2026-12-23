@@ -1,3 +1,5 @@
+// TEMP for debugging: document.getElementById('temp-for-debugging')?.classList.add('cellSelected');
+
 import * as gameLogic from './game_logic.js';
 
 const validInputs : string[] = ['1', '2', '3', '4', '5', '6', '7', '8', '9']
@@ -14,6 +16,13 @@ function removeId(classToSelect:string) : void {
     for (const elem of allElements) {
         elem.removeAttribute('id');
     }
+}
+function getNumbersFromString(str:string) : number {
+    // Use regex
+    let digits = /\d+/g // \d+ represents 1+ numbers
+    let justNumbers = str.match(digits) as unknown as number;
+    if (justNumbers) return justNumbers;
+    else return -1;
 }
 
 
@@ -47,28 +56,35 @@ function changeSelectedCellBg(cell:HTMLElement) : void {
     // else, change bg of every cell with that same number
 
     // TEMP: Just change bg of that cell
-    cell.id = 'cellSelected';
+    cell.classList.add('cellSelected');
 }
 
 // Player inserts number into cell
 function enterNumber(cell:HTMLElement, num:string) : void {
-    // Number is already from 1 to 9
+    // Number is already from 1 to 9, cell is already unfixed
     cell.innerHTML = num;
-    // Check if number enetered matched solution grid
-        // If not, change color to red
-        // If so, change color to cell color, if not already cell color
+    // Get position of cell
+    const cellIdNumerical = getNumbersFromString(cell.id);
+    const col : number = cellIdNumerical % 9 - 1;
+    const row : number = (cellIdNumerical - cellIdNumerical % 9 ) / 9;
+    // Check if number enetered matches solution grid, color gray if so, red if not
+    if (gameLogic.solutionGrid[row][col] == num as unknown as number) {
+        cell.style.color = 'gray';
+    }
+    else {
+        cell.style.color = 'red';
+    }
 }
 
 document.getElementById('grid')?.addEventListener('click', function(event) {
-    //removeClass('.cell', 'cellSelected'); // Query selector needs the '.' before the class name
-    removeId('.cell');
-    let clickedCell = event?.target as HTMLElement; // With TS you need to specify what type of element event.target is (type assertion)
+    removeClass('.cell', 'cellSelected'); // Query selector needs the '.' before the class name
+    //removeId('.cell');
+    let clickedCell = <HTMLElement> event?.target; // With TS you need to specify what type of element event.target is (type assertion)
     changeSelectedCellBg(clickedCell);
 });
 
 document.body.addEventListener('keydown', function(event:KeyboardEvent) {
-    let clickedCell = <HTMLElement> document.getElementById('cellSelected');
-    document.getElementById('temp-for-debugging')?.classList.add('cellSelected');
+    let clickedCell = <HTMLElement> document.querySelector('.cellSelected.unfixed-cell'); // Only gets cell if selected and unfixed
     if (validInputs.includes(event.key)) {
         enterNumber(clickedCell, event.key);
     }

@@ -40,4 +40,4 @@ function isCorrectMove(row, col, num) {
     console.log(`Incorrect.`);
     return false;
 }
-export { ROWS, COLS, EMPTY_CELL, currentGrid, testGrid, isValidMove, isCorrectMove };
+export { ROWS, COLS, EMPTY_CELL, currentGrid, testGrid, solutionGrid, isValidMove, isCorrectMove };

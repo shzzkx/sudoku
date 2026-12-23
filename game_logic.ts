@@ -46,4 +46,4 @@ function isCorrectMove(row: number, col: number, num: number): boolean {
 }
 
 
-export { ROWS, COLS, EMPTY_CELL, currentGrid, testGrid, isValidMove, isCorrectMove }
+export { ROWS, COLS, EMPTY_CELL, currentGrid, testGrid, solutionGrid, isValidMove, isCorrectMove }
