@@ -58,14 +58,17 @@ function lowestPossibleCandidate(solutionGrid, row, col, invalids) {
     return validInputs[lowestCandidateIndex];
 }
 // Attempt at backtracking algorithm
+// npx.cmd tsc grid_generation.ts
+// npx.cmd serve
+// Errors: might be in lowestPossibleCandidate AND defintely with assigning cell
 export function generateSolutionGrid() {
     // Fill solution grid array with empty cell values
     // Take empty array of length ROWS, then make each item array of length COLS (so 9x9 total) of EMPTY_CELL
     let solutionGrid = Array.from({ length: ROWS }, () => Array(COLS).fill(EMPTY_CELL));
     console.log(solutionGrid);
     let cellCandidate;
-    let invalids = Array(81).fill([]);
-    console.log(invalids);
+    let invalids = Array.from({ length: 81 }, () => []);
+    console.log(`Invalids: ${invalids}`);
     let currentCell = 0;
     let row;
     let col;
@@ -78,6 +81,8 @@ export function generateSolutionGrid() {
             invalids[currentCell].push(solutionGrid[row][col]);
             solutionGrid[row][col] = EMPTY_CELL;
             console.log('Returning.');
+            // Clear previous (forward) cell's invalids since they aren't invalid anymore
+            invalids[currentCell + 1] = [];
         }
         cellCandidate = lowestPossibleCandidate(solutionGrid, row, col, invalids[currentCell]);
         console.log(`Here is cell candidate: ${cellCandidate}`);
@@ -87,10 +92,11 @@ export function generateSolutionGrid() {
             console.log('Valid spot.');
         }
         else {
-            currentCell--;
             console.log('No valid spots here.');
+            console.log(invalids.slice(0, currentCell + 1));
+            currentCell--;
         }
-        console.log(solutionGrid);
+        console.log(JSON.stringify(solutionGrid));
     }
     // Go to the first empty spot
     // Place the lowest possible number there
@@ -101,7 +107,6 @@ export function generateSolutionGrid() {
     // delete that empty cell and go back to the previous cell and delete it too
     // get rid of that number as lowest possible number
     // Repeat earlier loop
-    console.log(solutionGrid);
     validInputs = [1, 2, 3, 4, 5, 6, 7, 8, 9];
     return solutionGrid;
 }
