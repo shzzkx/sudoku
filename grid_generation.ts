@@ -3,6 +3,7 @@ const ROWS = 9;
 const COLS = 9;
 const EMPTY_CELL = 0;
 const NO_CANDIDATES = -1;
+const MIN_CELLS = 17;
 let validInputs : number[] = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 
 
@@ -67,8 +68,6 @@ function lowestPossibleCandidate(solutionGrid:number[][], row:number, col:number
 // Attempt at backtracking algorithm
 // npx.cmd tsc grid_generation.ts
 // npx.cmd serve
-
-// Errors: might be in lowestPossibleCandidate AND defintely with assigning cell
 export function generateSolutionGrid() : number[][] {
     // Fill solution grid array with empty cell values
     // Take empty array of length ROWS, then make each item array of length COLS (so 9x9 total) of EMPTY_CELL
@@ -136,6 +135,7 @@ export function generateStarterGrid(solutionGrid:number[][], difficulty:number) 
         // Check if sudoku still solveable
         if (!checkUniqueSol(currentGrid)) {
             currentGrid[removeRow][removeCol] = solutionGrid[removeRow][removeCol];
+            i--;
         }
     }
 

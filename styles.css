@@ -72,6 +72,18 @@ h1 {
 } 
 
 
+.buttons {
+    text-align: center;
+    height: clamp(50px, 0.5vh, 100px);
+    margin-top: 10px;
+}
+.buttons button {
+    font-family: Fraunces;
+    height: 100%;
+    margin: auto 5px;
+    font-size: 125%;
+}
+
 /* Temp class for debugging */
 #debug {
     border: 5 px solid pink;
