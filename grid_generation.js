@@ -3,6 +3,7 @@ const ROWS = 9;
 const COLS = 9;
 const EMPTY_CELL = 0;
 const NO_CANDIDATES = -1;
+const MIN_CELLS = 17;
 let validInputs = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 function randomValidInput() {
     let randomVal = Math.floor(Math.random() * (9)); // Generates from 0-1, then scales by 9 for 0-9, then floors so no decimals
@@ -60,7 +61,6 @@ function lowestPossibleCandidate(solutionGrid, row, col, invalids) {
 // Attempt at backtracking algorithm
 // npx.cmd tsc grid_generation.ts
 // npx.cmd serve
-// Errors: might be in lowestPossibleCandidate AND defintely with assigning cell
 export function generateSolutionGrid() {
     // Fill solution grid array with empty cell values
     // Take empty array of length ROWS, then make each item array of length COLS (so 9x9 total) of EMPTY_CELL
@@ -121,6 +121,7 @@ export function generateStarterGrid(solutionGrid, difficulty) {
         // Check if sudoku still solveable
         if (!checkUniqueSol(currentGrid)) {
             currentGrid[removeRow][removeCol] = solutionGrid[removeRow][removeCol];
+            i--;
         }
     }
     // Maybe: add check where if number put back 81 times, return grid

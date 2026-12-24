@@ -10,8 +10,39 @@ const validInputs : string[] = ['1', '2', '3', '4', '5', '6', '7', '8', '9']
 // Difficulty level consts
 const EASY_MODE = 10;
 
-const solutionGrid = gridGeneration.generateSolutionGrid();
-const currentGrid = gridGeneration.generateStarterGrid(solutionGrid, EASY_MODE);
+let solutionGrid:number[][] = [];
+let currentGrid:number[][] = [];
+
+function newGame() : void {
+    console.log('start of newgame func.');
+    solutionGrid = gridGeneration.generateSolutionGrid();
+    currentGrid = gridGeneration.generateStarterGrid(solutionGrid, EASY_MODE);
+}
+// Fill in the sudoku grid based on the current grid array
+    for (let i = 0; i < ROWS; i++) {
+        // Create each row
+        const row = document.createElement('div');
+        row.className = 'sudoku row';
+        row.id = `row-${i+1}`;
+        document.getElementById('grid')?.appendChild(row);
+        // Create the cells in each row
+        for (let j = 0; j < COLS; j++) {
+            const cell = document.createElement('div');
+            cell.className = `sudoku cell col-${j+1}`;
+            cell.id = `cell-${i * 9 + j + 1}`;
+            if (currentGrid[i][j] === EMPTY_CELL) {
+                cell.innerHTML = '';
+                cell.classList.add('unfixed-cell');
+            }
+            else {
+                cell.innerHTML = `${currentGrid[i][j].toString()}`;
+                cell.classList.add('fixed-cell');
+            }
+            document.getElementById(`row-${i+1}`)?.appendChild(cell);
+        }
+    }
+    console.log('end of newgame func.');
+newGame();
 
 // Resuable Functions
 function removeClass(classToSelect:string, classToRmv:string) : void {
@@ -32,31 +63,6 @@ function getNumbersFromString(str:string) : number {
     let justNumbers = str.match(digits) as unknown as number;
     if (justNumbers) return justNumbers;
     else return -1;
-}
-
-
-// Fill in the sudoku grid based on the current grid array
-for (let i = 0; i < ROWS; i++) {
-    // Create each row
-    const row = document.createElement('div');
-    row.className = 'sudoku row';
-    row.id = `row-${i+1}`;
-    document.getElementById('grid')?.appendChild(row);
-    // Create the cells in each row
-    for (let j = 0; j < COLS; j++) {
-        const cell = document.createElement('div');
-        cell.className = `sudoku cell col-${j+1}`;
-        cell.id = `cell-${i * 9 + j + 1}`;
-        if (currentGrid[i][j] === EMPTY_CELL) {
-            cell.innerHTML = '';
-            cell.classList.add('unfixed-cell');
-        }
-        else {
-            cell.innerHTML = `${currentGrid[i][j].toString()}`;
-            cell.classList.add('fixed-cell');
-        }
-        document.getElementById(`row-${i+1}`)?.appendChild(cell);
-    }
 }
 
 // Player selects cell
@@ -102,13 +108,15 @@ document.body.addEventListener('keydown', function(event:KeyboardEvent) {
     }
 });
 
+document.getElementById('new-game-btn')?.addEventListener('click', function() {
+    newGame();
+});
 
 
 /* TODOS:
 -> Major
------> Generate randomised sudoku grid
-        - must include both solution grid and grid of only fixed cells
-        - user can click random button at end to generate new one
+-----> Generate starter sudoku grid
+        - need to write function that checks if current grid has multiple solutions or not
 -----> BEFORE SHIPPING:
         - when puzzle solved, 'you win' pop up appears
         - Solve button that solves the puzzle for you
