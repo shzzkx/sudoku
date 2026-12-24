@@ -2,6 +2,7 @@
 const ROWS = 9;
 const COLS = 9;
 const EMPTY_CELL = 0;
+const NO_CANDIDATES = -1;
 let validInputs : number[] = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 
 
@@ -45,11 +46,8 @@ function checkValidEntry(solutionGrid:number[][], num:number, row:number, col:nu
     let boxColStart = col - (col) % 3;
     for (let i = 0; i < 3; i++) {
         for (let j = 0; j < 3; j++) {
-            if (solutionGrid[boxRowStart][boxColStart] === num && boxColStart !== col) return false;
-            boxColStart++;
+            if (solutionGrid[boxRowStart+i][boxColStart+j] === num && boxColStart+j !== col) return false;
         }
-        boxColStart -= 2;
-        boxRowStart++;
     }
     console.log('d');
     return true;
@@ -60,12 +58,50 @@ function checkUniqueSol(grid:number[][]) : boolean {
     return true; // TEMP
 }
 
+function lowestPossibleCandidate(solutionGrid:number[][], row:number, col:number, invalids:number[]) : number {
+    let lowestCandidateIndex:number = 0;
+    while(!checkValidEntry(solutionGrid, validInputs[lowestCandidateIndex], row, col) || invalids.includes(validInputs[lowestCandidateIndex])) {
+        lowestCandidateIndex++;
+        if (lowestCandidateIndex >= 9) {
+            return NO_CANDIDATES;
+        }
+    }
+    return validInputs[lowestCandidateIndex];
+}
+
 // Attempt at backtracking algorithm
 export function generateSolutionGrid() : number[][] {
     console.log('temp');
     // Fill solution grid array with empty cell values
     // Take empty array of length ROWS, then make each item array of length COLS (so 9x9 total) of EMPTY_CELL
     let solutionGrid : number[][] = Array.from({length: ROWS}, () => Array(COLS).fill(EMPTY_CELL));
+
+    shuffleArray();
+    let cellCandidate:number;
+    let invalids:number[] = [];
+    for (let i = 0; i < ROWS; i++) {
+        for (let j = 0; j < COLS; j++) {
+            cellCandidate = lowestPossibleCandidate(solutionGrid, i, j, invalids);
+            if (cellCandidate !== NO_CANDIDATES) { 
+                solutionGrid[i][j] = cellCandidate;
+                invalids = [];
+            }
+            else {
+                invalids.push(solutionGrid[i][j-1]);
+                j--;
+            }
+        }
+    }
+
+    // Go to the first empty spot
+    // Place the lowest possible number there
+        // Lowest possible determined by: that number is not in that row, col, or box
+    // Repeat until:
+        // No numbers can fit in an empty spot validly
+    // Then:
+        // delete that empty cell and go back to the previous cell and delete it too
+        // get rid of that number as lowest possible number
+        // Repeat earlier loop
     console.log(solutionGrid);
     let currentIndex : number;
     // Put in random values from 1-9 one box at a time
@@ -110,3 +146,10 @@ export function generateStarterGrid(solutionGrid:number[][], difficulty:number) 
 
     return currentGrid;
 }
+
+
+/* TODO:
+-> Separate functions into different files
+-----> grid_generation should only contain generation functions
+-----> generation_functions should contain everything else
+ */
