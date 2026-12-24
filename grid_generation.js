@@ -2,14 +2,13 @@
 const ROWS = 9;
 const COLS = 9;
 const EMPTY_CELL = 0;
+const NO_CANDIDATES = -1;
 let validInputs = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 function randomValidInput() {
     let randomVal = Math.floor(Math.random() * (9)); // Generates from 0-1, then scales by 9 for 0-9, then floors so no decimals
-    console.log('a');
     return validInputs[randomVal];
 }
 function randomValidIndex() {
-    console.log('b');
     return Math.floor(Math.random() * 9);
 }
 // Fischer-Yates shuffle method
@@ -20,7 +19,6 @@ function shuffleArray() {
         let randomIndex = randomValidIndex();
         [validInputs[originalIndex], validInputs[randomIndex]] = [validInputs[randomIndex], validInputs[originalIndex]];
     }
-    console.log('c');
 }
 function checkValidEntry(solutionGrid, num, row, col) {
     // Check if col conflict
@@ -40,43 +38,71 @@ function checkValidEntry(solutionGrid, num, row, col) {
     let boxColStart = col - (col) % 3;
     for (let i = 0; i < 3; i++) {
         for (let j = 0; j < 3; j++) {
-            if (solutionGrid[boxRowStart][boxColStart] === num && boxColStart !== col)
+            if (solutionGrid[boxRowStart + i][boxColStart + j] === num && boxColStart + j !== col)
                 return false;
-            boxColStart++;
         }
-        boxColStart -= 2;
-        boxRowStart++;
     }
-    console.log('d');
     return true;
 }
 function checkUniqueSol(grid) {
-    console.log('e');
     return true; // TEMP
+}
+function lowestPossibleCandidate(solutionGrid, row, col, invalids) {
+    let lowestCandidateIndex = 0;
+    while (!checkValidEntry(solutionGrid, validInputs[lowestCandidateIndex], row, col) || invalids.includes(validInputs[lowestCandidateIndex])) {
+        lowestCandidateIndex++;
+        if (lowestCandidateIndex >= 9) {
+            return NO_CANDIDATES;
+        }
+    }
+    return validInputs[lowestCandidateIndex];
 }
 // Attempt at backtracking algorithm
 export function generateSolutionGrid() {
-    console.log('temp');
     // Fill solution grid array with empty cell values
     // Take empty array of length ROWS, then make each item array of length COLS (so 9x9 total) of EMPTY_CELL
     let solutionGrid = Array.from({ length: ROWS }, () => Array(COLS).fill(EMPTY_CELL));
     console.log(solutionGrid);
-    let currentIndex;
-    // Put in random values from 1-9 one box at a time
-    for (let i = 0; i < ROWS; i++) {
-        for (let j = 0; j < COLS; j++) {
-            shuffleArray();
-            currentIndex = 0;
-            solutionGrid[i][j] = validInputs[currentIndex];
-            if (!checkValidEntry(solutionGrid, validInputs[currentIndex], i, j)) {
-                solutionGrid[i][j] = EMPTY_CELL;
-                currentIndex++;
-                solutionGrid[i][j] = validInputs[currentIndex];
-            }
+    let cellCandidate;
+    let invalids = Array(81).fill([]);
+    console.log(invalids);
+    let currentCell = 0;
+    let row;
+    let col;
+    while (currentCell < 81) {
+        shuffleArray();
+        row = (currentCell - currentCell % 9) / 9;
+        col = currentCell % 9;
+        console.log(row, col);
+        if (solutionGrid[row][col] !== EMPTY_CELL) {
+            invalids[currentCell].push(solutionGrid[row][col]);
+            solutionGrid[row][col] = EMPTY_CELL;
+            console.log('Returning.');
         }
+        cellCandidate = lowestPossibleCandidate(solutionGrid, row, col, invalids[currentCell]);
+        console.log(`Here is cell candidate: ${cellCandidate}`);
+        if (cellCandidate !== NO_CANDIDATES) {
+            solutionGrid[row][col] = cellCandidate;
+            currentCell++;
+            console.log('Valid spot.');
+        }
+        else {
+            currentCell--;
+            console.log('No valid spots here.');
+        }
+        console.log(solutionGrid);
     }
+    // Go to the first empty spot
+    // Place the lowest possible number there
+    // Lowest possible determined by: that number is not in that row, col, or box
+    // Repeat until:
+    // No numbers can fit in an empty spot validly
+    // Then:
+    // delete that empty cell and go back to the previous cell and delete it too
+    // get rid of that number as lowest possible number
+    // Repeat earlier loop
+    console.log(solutionGrid);
     validInputs = [1, 2, 3, 4, 5, 6, 7, 8, 9];
-    console.log('f');
     return solutionGrid;
 }
 export function generateStarterGrid(solutionGrid, difficulty) {
@@ -94,6 +120,10 @@ export function generateStarterGrid(solutionGrid, difficulty) {
     }
     // Maybe: add check where if number put back 81 times, return grid
     // Maybe: make recursive function
-    console.log('g');
     return currentGrid;
 }
+/* TODO:
+-> Separate functions into different files
+-----> grid_generation should only contain generation functions
+-----> generation_functions should contain everything else
+ */ 
