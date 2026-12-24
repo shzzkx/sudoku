@@ -14,6 +14,9 @@ function newGame() {
     solutionGrid = gridGeneration.generateSolutionGrid();
     currentGrid = gridGeneration.generateStarterGrid(solutionGrid, EASY_MODE);
     // Fill in the sudoku grid based on the current grid array
+    let gridDiv = document.getElementById('grid');
+    if (gridDiv)
+        gridDiv.innerHTML = '';
     for (let i = 0; i < ROWS; i++) {
         // Create each row
         const row = document.createElement('div');
