@@ -89,7 +89,7 @@ function enterNumber(cell:HTMLElement, num:string) : void {
     // Get position of cell
     const cellIdNumerical = getNumbersFromString(cell.id);
     const col : number = (cellIdNumerical-1) % 9;
-    const row : number = (cellIdNumerical - cellIdNumerical % 9 ) / 9;
+    const row : number = (cellIdNumerical - (col+1)) / 9;
     // Check if number enetered matches solution grid, color gray if so, red if not
     if (solutionGrid[row][col] == num as unknown as number) {
         cell.style.color = 'gray';

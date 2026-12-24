@@ -84,7 +84,7 @@ function enterNumber(cell, num) {
     // Get position of cell
     const cellIdNumerical = getNumbersFromString(cell.id);
     const col = (cellIdNumerical - 1) % 9;
-    const row = (cellIdNumerical - cellIdNumerical % 9) / 9;
+    const row = (cellIdNumerical - (col + 1)) / 9;
     // Check if number enetered matches solution grid, color gray if so, red if not
     if (solutionGrid[row][col] == num) {
         cell.style.color = 'gray';
