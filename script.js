@@ -83,7 +83,7 @@ function enterNumber(cell, num) {
     cell.innerHTML = num;
     // Get position of cell
     const cellIdNumerical = getNumbersFromString(cell.id);
-    const col = cellIdNumerical % 9 - 1;
+    const col = (cellIdNumerical - 1) % 9;
     const row = (cellIdNumerical - cellIdNumerical % 9) / 9;
     // Check if number enetered matches solution grid, color gray if so, red if not
     if (solutionGrid[row][col] == num) {
@@ -91,9 +91,13 @@ function enterNumber(cell, num) {
         if (currentGrid === solutionGrid && !solveBtnPressed) {
             displayWinnerMsg();
         }
+        console.log(`Solution: ${solutionGrid[row][col]} is same as ${num}`);
     }
     else {
         cell.style.color = 'red';
+        console.log(`Solution: ${solutionGrid[row][col]} is not ${num}`);
+        console.log(`Row: ${row} and Col: ${col}`);
+        console.log(`Cell number: ${cellIdNumerical}`);
     }
 }
 document.getElementById('grid')?.addEventListener('click', function (event) {
@@ -133,8 +137,8 @@ function displayWinnerMsg() {
 -----> Generate starter sudoku grid
         - need to write function that checks if current grid has multiple solutions or not
 -----> BEFORE SHIPPING:
-        - when puzzle solved, 'you win' pop up appears
-        - Solve button that solves the puzzle for you
+        - when puzzle solved, 'play again' button instead of 'new game' button
+        - when cell selected, can use arrow keys to change which cell is selected
 
 -> Minor
 -----> change cell input text from arbitrary colors to root colors
