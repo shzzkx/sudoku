@@ -149,7 +149,6 @@ function displayWinnerMsg() : void {
 -----> Generate starter sudoku grid
         - need to write function that checks if current grid has multiple solutions or not
 -----> BEFORE SHIPPING:
-        - when puzzle solved, 'play again' button instead of 'new game' button
         - when cell selected, can use arrow keys to change which cell is selected
 
 -> Minor
