@@ -3,18 +3,16 @@ const ROWS = 9;
 const COLS = 9;
 const EMPTY_CELL = 0;
 let validInputs : number[] = [1, 2, 3, 4, 5, 6, 7, 8, 9];
-// Globals for which game mode the user is in; number represents how many empty cells in the grid
-/*const EASY_MODE = 10;
-const MEDIUM_MODE = 20;
-const HARD_MODE = 30;*/ //TODO: Put this (and func generating board) in separate file
 
 
 function randomValidInput() : number {
     let randomVal : number = Math.floor(Math.random() * (9)); // Generates from 0-1, then scales by 9 for 0-9, then floors so no decimals
+    console.log('a');
     return validInputs[randomVal];
 }
 
 function randomValidIndex() : number {
+    console.log('b');
     return Math.floor(Math.random() * 9);
 }
 
@@ -26,6 +24,7 @@ function shuffleArray() : void {
         let randomIndex = randomValidIndex();
         [validInputs[originalIndex], validInputs[randomIndex]] = [validInputs[randomIndex], validInputs[originalIndex]];
     }
+    console.log('c');
 }
 
 function checkValidEntry(solutionGrid:number[][], num:number, row:number, col:number) : boolean {
@@ -45,29 +44,29 @@ function checkValidEntry(solutionGrid:number[][], num:number, row:number, col:nu
     let boxRowStart = row - (row) % 3;
     let boxColStart = col - (col) % 3;
     for (let i = 0; i < 3; i++) {
-        if (boxRowStart !== row) {
-            for (let j = 0; j < 3; j++) {
-                if (solutionGrid[boxRowStart][boxColStart] === num && boxColStart !== col) return false;
-                boxColStart++;
-            }
+        for (let j = 0; j < 3; j++) {
+            if (solutionGrid[boxRowStart][boxColStart] === num && boxColStart !== col) return false;
+            boxColStart++;
         }
+        boxColStart -= 2;
         boxRowStart++;
     }
+    console.log('d');
     return true;
 }
 
 function checkUniqueSol(grid:number[][]) : boolean {
+    console.log('e');
     return true; // TEMP
 }
 
+// Attempt at backtracking algorithm
 export function generateSolutionGrid() : number[][] {
+    console.log('temp');
     // Fill solution grid array with empty cell values
-    let solutionGrid : number[][] = [[]];
-    for (let i = 0; i < ROWS; i++) {
-        for (let j = 0; j < COLS; j++) {
-            solutionGrid[i][j] = -1;
-        }
-    }
+    // Take empty array of length ROWS, then make each item array of length COLS (so 9x9 total) of EMPTY_CELL
+    let solutionGrid : number[][] = Array.from({length: ROWS}, () => Array(COLS).fill(EMPTY_CELL));
+    console.log(solutionGrid);
     let currentIndex : number;
     // Put in random values from 1-9 one box at a time
     for (let i = 0; i < ROWS; i++) {
@@ -79,20 +78,18 @@ export function generateSolutionGrid() : number[][] {
                 solutionGrid[i][j] = EMPTY_CELL;
                 currentIndex++;
                 solutionGrid[i][j] = validInputs[currentIndex];
-                if (currentIndex >= 9) { // Will get rid of this once I make sure logic is right
-                    console.log('Error!!');
-                    break;
-                } 
             }
         }
     }
     validInputs = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+    console.log('f');
     return solutionGrid;
 }
 
 
+
 export function generateStarterGrid(solutionGrid:number[][], difficulty:number) : number[][] {
-    let currentGrid = solutionGrid;
+    let currentGrid = structuredClone(solutionGrid);
 
     // Remove however many cells specified in difficulty
     for (let i = 0; i < difficulty; i++) {
@@ -109,6 +106,7 @@ export function generateStarterGrid(solutionGrid:number[][], difficulty:number) 
 
     // Maybe: add check where if number put back 81 times, return grid
     // Maybe: make recursive function
+    console.log('g');
 
     return currentGrid;
 }

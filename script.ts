@@ -105,7 +105,6 @@ document.body.addEventListener('keydown', function(event:KeyboardEvent) {
 // TEMP for debugging
 let debugDiv = <HTMLElement>document.getElementById('debug');
 console.log(debugDiv);
-debugDiv.innerHTML = 'testing!';
 
 
 /* TODOS:
