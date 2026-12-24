@@ -84,6 +84,11 @@ h1 {
     font-size: 125%;
 }
 
+/*Class for hiding certain elements*/
+.hidden {
+    display: none;
+}
+
 /* Temp class for debugging */
 #debug {
     border: 5 px solid pink;

@@ -12,11 +12,18 @@ const EASY_MODE = 10;
 
 let solutionGrid:number[][] = [];
 let currentGrid:number[][] = [];
+let solveBtnPressed:boolean;
 
 function newGame() : void {
-    console.log('start of newgame func.');
     solutionGrid = gridGeneration.generateSolutionGrid();
     currentGrid = gridGeneration.generateStarterGrid(solutionGrid, EASY_MODE);
+    displayGrid();
+    solveBtnPressed = false;
+    let newGameBtn = document.getElementById('new-game-btn')
+    if (newGameBtn) newGameBtn.innerHTML = 'New game';
+    document.getElementById('solve-btn')?.classList.remove('hidden');
+}
+function displayGrid() : void {
     // Fill in the sudoku grid based on the current grid array
     let gridDiv = document.getElementById('grid');
     if (gridDiv) gridDiv.innerHTML = '';
@@ -42,7 +49,6 @@ function newGame() : void {
             document.getElementById(`row-${i+1}`)?.appendChild(cell);
         }
     }
-    console.log('end of newgame func.');
 }
 newGame();
 
@@ -64,7 +70,7 @@ function getNumbersFromString(str:string) : number {
     let digits = /\d+/g // \d+ represents 1+ numbers
     let justNumbers = str.match(digits) as unknown as number;
     if (justNumbers) return justNumbers;
-    else return -1;
+    return -1;
 }
 
 // Player selects cell
@@ -87,6 +93,9 @@ function enterNumber(cell:HTMLElement, num:string) : void {
     // Check if number enetered matches solution grid, color gray if so, red if not
     if (solutionGrid[row][col] == num as unknown as number) {
         cell.style.color = 'gray';
+        if (currentGrid === solutionGrid && !solveBtnPressed) {
+            displayWinnerMsg();
+        }
     }
     else {
         cell.style.color = 'red';
@@ -113,6 +122,20 @@ document.body.addEventListener('keydown', function(event:KeyboardEvent) {
 document.getElementById('new-game-btn')?.addEventListener('click', function() {
     newGame();
 });
+document.getElementById('solve-btn')?.addEventListener('click', function() {
+    currentGrid = structuredClone(solutionGrid);
+    solveBtnPressed = true;
+    document.getElementById('solve-btn')?.classList.add('hidden');
+    console.log(document.getElementById('solve-btn')?.classList);
+    displayGrid();
+});
+
+function displayWinnerMsg() :void {
+    let solveBtn = document.getElementById('solve-btn');
+    let newGameBtn = document.getElementById('new-game-btn');
+    solveBtn?.classList.add('hidden');
+    if (newGameBtn) newGameBtn.innerHTML = 'Play again?';
+}
 
 
 /* TODOS:
@@ -125,9 +148,4 @@ document.getElementById('new-game-btn')?.addEventListener('click', function() {
 
 -> Minor
 -----> change cell input text from arbitrary colors to root colors
-
-
-Formatting stuff:
---> Put solution grid and current grid generation in solutions.ts
---> Maybe get rid of gameLogic.ts entirely
 */
