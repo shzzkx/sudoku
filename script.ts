@@ -9,6 +9,7 @@ const EMPTY_CELL = 0;
 const validInputs : string[] = ['1', '2', '3', '4', '5', '6', '7', '8', '9']
 // Difficulty level consts
 const EASY_MODE = 10;
+const TEMP_MODE = 1;
 
 let solutionGrid:number[][] = [];
 let currentGrid:number[][] = [];
@@ -16,9 +17,8 @@ let solveBtnPressed:boolean;
 
 function newGame() : void {
     solutionGrid = gridGeneration.generateSolutionGrid();
-    currentGrid = gridGeneration.generateStarterGrid(solutionGrid, EASY_MODE);
+    currentGrid = gridGeneration.generateStarterGrid(solutionGrid, TEMP_MODE);
     displayGrid();
-    solveBtnPressed = false;
     let newGameBtn = document.getElementById('new-game-btn')
     if (newGameBtn) newGameBtn.innerHTML = 'New game';
     document.getElementById('solve-btn')?.classList.remove('hidden');
@@ -90,18 +90,21 @@ function enterNumber(cell:HTMLElement, num:string) : void {
     const cellIdNumerical = getNumbersFromString(cell.id);
     const col : number = (cellIdNumerical-1) % 9;
     const row : number = (cellIdNumerical - (col+1)) / 9;
+    currentGrid[row][col] = num as unknown as number;
+    console.log(`Current Grid: ${currentGrid[row][col]}, Solution Grid: ${solutionGrid[row][col]}`);
     // Check if number enetered matches solution grid, color gray if so, red if not
     if (solutionGrid[row][col] == num as unknown as number) {
         cell.style.color = 'gray';
-        if (currentGrid === solutionGrid && !solveBtnPressed) {
+        if (solutionGrid.every((cellValue, index) => currentGrid[index] = cellValue)) {
             displayWinnerMsg();
         }
-        console.log(`Solution: ${solutionGrid[row][col]} is same as ${num}`)
+        console.log(`${solutionGrid.every((cellValue, index) => currentGrid[index] = cellValue)}`);
+        console.log(`Solution: ${solutionGrid[row][col]} is same as ${num}`);
     }
     else {
         cell.style.color = 'red';
-        console.log(`Solution: ${solutionGrid[row][col]} is not ${num}`)
-        console.log(`Row: ${row} and Col: ${col}`)
+        console.log(`Solution: ${solutionGrid[row][col]} is not ${num}`);
+        console.log(`Row: ${row} and Col: ${col}`);
         console.log(`Cell number: ${cellIdNumerical}`);
     }
 }
@@ -128,13 +131,12 @@ document.getElementById('new-game-btn')?.addEventListener('click', function() {
 });
 document.getElementById('solve-btn')?.addEventListener('click', function() {
     currentGrid = structuredClone(solutionGrid);
-    solveBtnPressed = true;
     document.getElementById('solve-btn')?.classList.add('hidden');
     console.log(document.getElementById('solve-btn')?.classList);
     displayGrid();
 });
 
-function displayWinnerMsg() :void {
+function displayWinnerMsg() : void {
     let solveBtn = document.getElementById('solve-btn');
     let newGameBtn = document.getElementById('new-game-btn');
     solveBtn?.classList.add('hidden');
