@@ -7,7 +7,7 @@ const EMPTY_CELL = 0;
 const validInputs = ['1', '2', '3', '4', '5', '6', '7', '8', '9'];
 // Difficulty level consts
 const EASY_MODE = 10;
-const TEMP_MODE = 1;
+const TEMP_MODE = 15;
 let solutionGrid = [];
 let currentGrid = [];
 let solveBtnPressed;
@@ -138,8 +138,9 @@ function displayWinnerMsg() {
 -> Major
 -----> Generate starter sudoku grid
         - need to write function that checks if current grid has multiple solutions or not
+-----> When game solved, inside displayWinnerMsg(), make sure cells are not editable anymore
+        - get unfixedDivs = queryselector thing, then loop over and rmv unfixedDiv 'unfixed' and add 'fixed'
 -----> BEFORE SHIPPING:
-        - when puzzle solved, 'play again' button instead of 'new game' button
         - when cell selected, can use arrow keys to change which cell is selected
 
 -> Minor

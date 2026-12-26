@@ -45,10 +45,7 @@ function checkValidEntry(solutionGrid, num, row, col) {
     }
     return true;
 }
-function checkUniqueSol(grid) {
-    return true; // TEMP
-}
-function lowestPossibleCandidate(solutionGrid, row, col, invalids) {
+function lowestPossibleCandidate(solutionGrid, row, col, invalids, validInputs) {
     let lowestCandidateIndex = 0;
     while (!checkValidEntry(solutionGrid, validInputs[lowestCandidateIndex], row, col) || invalids.includes(validInputs[lowestCandidateIndex])) {
         lowestCandidateIndex++;
@@ -57,6 +54,80 @@ function lowestPossibleCandidate(solutionGrid, row, col, invalids) {
         }
     }
     return validInputs[lowestCandidateIndex];
+}
+function checkUniqueSol(grid) {
+    // Start from start of valid inputs, check solution
+    // Then start from end, check solution
+    // If solutions not equivalent, not unique sol!!
+    /*let solutionGrid1 = structuredClone(grid);
+    let solutionGrid2 = structuredClone(grid);
+    let validInputs1 = structuredClone(validInputs);
+    let validInputs2 = structuredClone(validInputs).toReversed();
+    let cellCandidate:number;
+    let invalids:number[][] = Array.from({length: 81}, () => []);
+    console.log(`Invalids: ${invalids}`);
+    let currentCell:number = 0;
+    let row:number;
+    let col:number;
+    // Solution from normal order array
+    while (currentCell < 81) {
+        row = (currentCell - currentCell % 9)/9;
+        col = currentCell % 9;
+        console.log(row, col);
+        if (solutionGrid1[row][col] !== EMPTY_CELL) {
+            invalids[currentCell].push(solutionGrid1[row][col]);
+            solutionGrid1[row][col] = EMPTY_CELL;
+            console.log('Returning.');
+            // Clear previous (forward) cell's invalids since they aren't invalid anymore
+            invalids[currentCell+1] = [];
+        }
+        cellCandidate = lowestPossibleCandidate(solutionGrid1, row, col, invalids[currentCell], validInputs1)
+        console.log(`Here is cell candidate: ${cellCandidate}`);
+        if (cellCandidate !== NO_CANDIDATES) {
+            solutionGrid1[row][col] = cellCandidate;
+            currentCell++;
+            console.log('Valid spot.');
+        }
+        else {
+            console.log('No valid spots here.');
+            console.log(invalids.slice(0, currentCell+1));
+            currentCell--;
+        }
+        console.log(JSON.stringify(solutionGrid1));
+    }
+    // Solution from reversed order array
+    // TODO: Put in same while loop as above
+    while (currentCell < 81) {
+        row = (currentCell - currentCell % 9)/9;
+        col = currentCell % 9;
+        console.log(row, col);
+        if (solutionGrid2[row][col] !== EMPTY_CELL) {
+            invalids[currentCell].push(solutionGrid2[row][col]);
+            solutionGrid2[row][col] = EMPTY_CELL;
+            console.log('Returning.');
+            // Clear previous (forward) cell's invalids since they aren't invalid anymore
+            invalids[currentCell+1] = [];
+        }
+        cellCandidate = lowestPossibleCandidate(solutionGrid2, row, col, invalids[currentCell], validInputs2)
+        console.log(`Here is cell candidate: ${cellCandidate}`);
+        if (cellCandidate !== NO_CANDIDATES) {
+            solutionGrid2[row][col] = cellCandidate;
+            currentCell++;
+            console.log('Valid spot.');
+        }
+        else {
+            console.log('No valid spots here.');
+            console.log(invalids.slice(0, currentCell+1));
+            currentCell--;
+        }
+        console.log(JSON.stringify(solutionGrid2));
+    }
+    if (solutionGrid1.every((cellValue, index) => solutionGrid2[index] = cellValue) &&
+        solutionGrid1.every((cellValue, index) => solutionGrid2[index] = cellValue)) {
+            return false;
+    }
+    */
+    return true; // TEMP
 }
 // Attempt at backtracking algorithm
 // npx.cmd tsc grid_generation.ts
@@ -84,7 +155,7 @@ export function generateSolutionGrid() {
             // Clear previous (forward) cell's invalids since they aren't invalid anymore
             invalids[currentCell + 1] = [];
         }
-        cellCandidate = lowestPossibleCandidate(solutionGrid, row, col, invalids[currentCell]);
+        cellCandidate = lowestPossibleCandidate(solutionGrid, row, col, invalids[currentCell], validInputs);
         console.log(`Here is cell candidate: ${cellCandidate}`);
         if (cellCandidate !== NO_CANDIDATES) {
             solutionGrid[row][col] = cellCandidate;
