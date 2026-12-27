@@ -94,8 +94,9 @@ function enterNumber(cell:HTMLElement, num:string) : void {
     console.log(`Current Grid: ${currentGrid[row][col]}, Solution Grid: ${solutionGrid[row][col]}`);
     // Check if number enetered matches solution grid, color gray if so, red if not
     if (solutionGrid[row][col] == num as unknown as number) {
-        cell.style.color = 'gray';
+        cell.style.color = 'gray' // Replace with root later;
         if (solutionGrid.every((cellValue, index) => currentGrid[index] = cellValue)) {
+            // TODO: Fix this condition so it doesn't display winner msg after every correct move, just the last one
             displayWinnerMsg();
         }
         console.log(`${solutionGrid.every((cellValue, index) => currentGrid[index] = cellValue)}`);
@@ -145,7 +146,12 @@ function displayWinnerMsg() : void {
 
 
 /* TODOS:
+-> Bugs To Fix
+-----> displayWinnerMsg() currently called after correctly filling in any cell, not just the last one
+-----> Any number entered in top row is red, even correct one
+
 -> Major
+-----> Color scheme
 -----> Generate starter sudoku grid
         - need to write function that checks if current grid has multiple solutions or not
 -----> When game solved, inside displayWinnerMsg(), make sure cells are not editable anymore

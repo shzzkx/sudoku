@@ -3,9 +3,9 @@
     --outer-border: #074312;
     --inner-border: #3a8d47;
     --grid-background: #f7f3c9;
-    --selected-cell: #c2c2c2;
-    --fixed-cell: #000000;
-    --unfixed-cell: #222222;
+    --selected-cell: #e8e4bf;
+    --fixed-cell: #074312;
+    --unfixed-cell: #3a8d47;
     --ink: #05050e;
 }
 

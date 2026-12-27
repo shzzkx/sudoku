@@ -89,7 +89,7 @@ function enterNumber(cell, num) {
     console.log(`Current Grid: ${currentGrid[row][col]}, Solution Grid: ${solutionGrid[row][col]}`);
     // Check if number enetered matches solution grid, color gray if so, red if not
     if (solutionGrid[row][col] == num) {
-        cell.style.color = 'gray';
+        cell.style.color = '#3a8d47 // Replace with root later';
         if (solutionGrid.every((cellValue, index) => currentGrid[index] = cellValue)) {
             displayWinnerMsg();
         }
