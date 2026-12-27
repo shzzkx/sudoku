@@ -1,17 +1,26 @@
 :root {
-    --border-color: #4f0101;
-    --grid-background: #e6e0e0;
+    --background: #fffce0;
+    --outer-border: #074312;
+    --inner-border: #3a8d47;
+    --grid-background: #f7f3c9;
     --selected-cell: #c2c2c2;
     --fixed-cell: #000000;
     --unfixed-cell: #222222;
+    --ink: #05050e;
 }
 
 html {
     font-family: Fraunces;
+    background-color: var(--background);
 }
 
 h1 {
-    font-size: 30px;
+    font-size: 50px;
+}
+
+#title {
+    margin: 20px auto 20px 20px;
+    color: var(--ink);
 }
 
 .sudoku {
@@ -26,7 +35,7 @@ h1 {
     align-items: center; /* btwn left and right */
     aspect-ratio: 1 / 1;
     margin: auto; /* center grid horizontally */
-    border: 3px solid var(--border-color);
+    border: 5px solid var(--outer-border);
 }
 
 .row {
@@ -37,7 +46,7 @@ h1 {
 }
 
 .cell {
-    border: 1px solid black;
+    border: 1px solid var(--outer-border);
     aspect-ratio: 1 / 1;
     display: flex; /* just to center numbers inside cells easier */
     justify-content: center;
@@ -46,6 +55,7 @@ h1 {
     width: 100%;
     container-type: size;
     font-size: 2.5cqw; /* % the width of the row*/
+    background-color: var(--grid-background);
 }
 
 .fixed-cell {
@@ -56,10 +66,16 @@ h1 {
 }
 
 #row-3, #row-6 {
-    border-bottom: 4px solid var(--border-color);
+    border-bottom: 4px solid var(--inner-border);
+}
+#row-3 .cell, #row-6 .cell {
+    border-bottom: none;
+}
+#row-4 .cell, #row-7 .cell {
+    border-top: none;
 }
 .col-3, .col-6 {
-    border-right: 4px solid var(--border-color);
+    border-right: 4px solid var(--inner-border);
 }
 .col-4, .col-7 {
     border-left: none;
