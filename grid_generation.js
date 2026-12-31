@@ -59,19 +59,19 @@ function checkUniqueSol(grid) {
     // Start from start of valid inputs, check solution
     // Then start from end, check solution
     // If solutions not equivalent, not unique sol!!
-    /*let solutionGrid1 = structuredClone(grid);
+    let solutionGrid1 = structuredClone(grid);
     let solutionGrid2 = structuredClone(grid);
     let validInputs1 = structuredClone(validInputs);
     let validInputs2 = structuredClone(validInputs).toReversed();
-    let cellCandidate:number;
-    let invalids:number[][] = Array.from({length: 81}, () => []);
+    let cellCandidate;
+    let invalids = Array.from({ length: 81 }, () => []);
     console.log(`Invalids: ${invalids}`);
-    let currentCell:number = 0;
-    let row:number;
-    let col:number;
+    let currentCell = 0;
+    let row;
+    let col;
     // Solution from normal order array
     while (currentCell < 81) {
-        row = (currentCell - currentCell % 9)/9;
+        row = (currentCell - currentCell % 9) / 9;
         col = currentCell % 9;
         console.log(row, col);
         if (solutionGrid1[row][col] !== EMPTY_CELL) {
@@ -79,9 +79,9 @@ function checkUniqueSol(grid) {
             solutionGrid1[row][col] = EMPTY_CELL;
             console.log('Returning.');
             // Clear previous (forward) cell's invalids since they aren't invalid anymore
-            invalids[currentCell+1] = [];
+            invalids[currentCell + 1] = [];
         }
-        cellCandidate = lowestPossibleCandidate(solutionGrid1, row, col, invalids[currentCell], validInputs1)
+        cellCandidate = lowestPossibleCandidate(solutionGrid1, row, col, invalids[currentCell], validInputs1);
         console.log(`Here is cell candidate: ${cellCandidate}`);
         if (cellCandidate !== NO_CANDIDATES) {
             solutionGrid1[row][col] = cellCandidate;
@@ -90,15 +90,18 @@ function checkUniqueSol(grid) {
         }
         else {
             console.log('No valid spots here.');
-            console.log(invalids.slice(0, currentCell+1));
+            console.log(invalids.slice(0, currentCell + 1));
             currentCell--;
         }
         console.log(JSON.stringify(solutionGrid1));
     }
     // Solution from reversed order array
     // TODO: Put in same while loop as above
+    // FOR NOW: Reset variables
+    currentCell = 0;
+    invalids = Array.from({ length: 81 }, () => []);
     while (currentCell < 81) {
-        row = (currentCell - currentCell % 9)/9;
+        row = (currentCell - currentCell % 9) / 9;
         col = currentCell % 9;
         console.log(row, col);
         if (solutionGrid2[row][col] !== EMPTY_CELL) {
@@ -106,9 +109,9 @@ function checkUniqueSol(grid) {
             solutionGrid2[row][col] = EMPTY_CELL;
             console.log('Returning.');
             // Clear previous (forward) cell's invalids since they aren't invalid anymore
-            invalids[currentCell+1] = [];
+            invalids[currentCell + 1] = [];
         }
-        cellCandidate = lowestPossibleCandidate(solutionGrid2, row, col, invalids[currentCell], validInputs2)
+        cellCandidate = lowestPossibleCandidate(solutionGrid2, row, col, invalids[currentCell], validInputs2);
         console.log(`Here is cell candidate: ${cellCandidate}`);
         if (cellCandidate !== NO_CANDIDATES) {
             solutionGrid2[row][col] = cellCandidate;
@@ -117,17 +120,16 @@ function checkUniqueSol(grid) {
         }
         else {
             console.log('No valid spots here.');
-            console.log(invalids.slice(0, currentCell+1));
+            console.log(invalids.slice(0, currentCell + 1));
             currentCell--;
         }
         console.log(JSON.stringify(solutionGrid2));
     }
-    if (solutionGrid1.every((cellValue, index) => solutionGrid2[index] = cellValue) &&
-        solutionGrid1.every((cellValue, index) => solutionGrid2[index] = cellValue)) {
-            return false;
+    // TODO: Replace below check with something more efficient
+    if (JSON.stringify(solutionGrid1) === JSON.stringify(solutionGrid2)) {
+        return true;
     }
-    */
-    return true; // TEMP
+    return false;
 }
 // Attempt at backtracking algorithm
 // npx.cmd tsc grid_generation.ts
