@@ -141,6 +141,7 @@ function checkUniqueSolTemp(grid:number[][]) : boolean {
 }
 
 function checkUniqueSol(grid:number[][], diff:number) : boolean {
+    if (diff < 81-MIN_CELLS) return false;
     console.log('checking unqie sol');
     // Check if singular sol'n going fwd
     let fixedCellsGrid = structuredClone(grid);
@@ -156,11 +157,13 @@ function checkUniqueSol(grid:number[][], diff:number) : boolean {
         // Get empty spot
         row1 = (currentCell1 - currentCell1 % 9)/9;
         col1 = currentCell1 % 9;
+        console.log(`Row1: ${row1}, Col1: ${col1}`);
         if (fixedCellsGrid[row1][col1] !== EMPTY_CELL) {
             if(travellingFwd) currentCell1++;
             else currentCell1--;
             continue;
         }
+        console.log(`Travelling fwd: ${travellingFwd}`);
         if (travellingFwd) invalids1[currentCell1] = [];
         travellingFwd = true;
         if (solutionGrid1[row1][col1] !== EMPTY_CELL) {
@@ -183,21 +186,23 @@ function checkUniqueSol(grid:number[][], diff:number) : boolean {
         // Get empty spot
         row2 = (currentCell2 - currentCell2 % 9)/9;
         col2 = currentCell2 % 9;
+        console.log(`Row2: ${row2}, Col2: ${col2}`);
         if (fixedCellsGrid[row2][col2] !== EMPTY_CELL) {
             if(travellingFwd) currentCell2++;
             else currentCell2--;
             continue;
         }
+        console.log(`Travelling fwd: ${travellingFwd}`);
         if (travellingFwd) invalids2[currentCell2] = [];
         travellingFwd = true;
         if (solutionGrid2[row2][col2] !== EMPTY_CELL) {
-            invalids2[currentCell1].push(solutionGrid2[row2][col2]);
+            invalids2[currentCell2].push(solutionGrid2[row2][col2]);
             solutionGrid2[row2][col2] = EMPTY_CELL;
         }
 
         cellCandidate2 = lowestPossibleCandidate(solutionGrid2, row2, col2, invalids2[currentCell2], validInputs2)
         if (cellCandidate2 !== NO_CANDIDATES) {
-            solutionGrid1[row2][col2] = cellCandidate2;
+            solutionGrid2[row2][col2] = cellCandidate2;
             currentCell2++;
         }
         else {
@@ -205,6 +210,7 @@ function checkUniqueSol(grid:number[][], diff:number) : boolean {
             travellingFwd = false;
         }
     }
+    // TODO: Combine both while loops above into a single while loop
     // TODO: Replace below check with something more efficient
     if (JSON.stringify(solutionGrid1) === JSON.stringify(solutionGrid2)) {
         return true;
@@ -212,7 +218,7 @@ function checkUniqueSol(grid:number[][], diff:number) : boolean {
     return false;
 }
 
-// Attempt at backtracking algorithm
+// Uses backtracking algorithm
 // npx.cmd tsc grid_generation.ts
 // npx.cmd serve
 export function generateSolutionGrid() : number[][] {
@@ -284,6 +290,7 @@ export function generateStarterGrid(solutionGrid:number[][], difficulty:number) 
             currentGrid[removeRow][removeCol] = solutionGrid[removeRow][removeCol];
             i--;
         }
+        console.log(`Inside generateStarterGrid, i is ${i}`);
     }
 
     // Maybe: add check where if number put back 81 times, return grid
