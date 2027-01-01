@@ -12,17 +12,17 @@ function randomValidInput() : number {
     return validInputs[randomVal];
 }
 
-function randomValidIndex() : number {
-    return Math.floor(Math.random() * 9);
+function randomValidIndex(arrLength:number) : number {
+    return Math.floor(Math.random() * arrLength);
 }
 
 // Fischer-Yates shuffle method
-function shuffleArray() : void {
-    let originalIndex = validInputs.length;
+function shuffleArray(arrayToShuffle:number[]) : void {
+    let originalIndex = arrayToShuffle.length;
     while (originalIndex !== 0) {
         originalIndex--;
-        let randomIndex = randomValidIndex();
-        [validInputs[originalIndex], validInputs[randomIndex]] = [validInputs[randomIndex], validInputs[originalIndex]];
+        let randomIndex = randomValidIndex(arrayToShuffle.length);
+        [arrayToShuffle[originalIndex], arrayToShuffle[randomIndex]] = [arrayToShuffle[randomIndex], arrayToShuffle[originalIndex]];
     }
 }
 
@@ -62,87 +62,7 @@ function lowestPossibleCandidate(solutionGrid:number[][], row:number, col:number
 }
 
 
-function checkUniqueSolTemp(grid:number[][]) : boolean {
-    // Start from start of valid inputs, check solution
-    // Then start from end, check solution
-    // If solutions not equivalent, not unique sol!!
-    let solutionGrid1 = structuredClone(grid);
-    let solutionGrid2 = structuredClone(grid);
-    let validInputs1 = structuredClone(validInputs);
-    let validInputs2 = structuredClone(validInputs).reverse();
-    let cellCandidate:number;
-    let invalids:number[][] = Array.from({length: 81}, () => []);
-    console.log(`Invalids: ${invalids}`);
-    let currentCell:number = 0;
-    let row:number;
-    let col:number;
-    // Solution from normal order array
-    while (currentCell < 81) {
-        row = (currentCell - currentCell % 9)/9;
-        col = currentCell % 9;
-        console.log(row, col);
-        if (solutionGrid1[row][col] === grid[row][col]) continue; // Skip cell if it's fixed
-        if (solutionGrid1[row][col] !== EMPTY_CELL) {
-            invalids[currentCell].push(solutionGrid1[row][col]);
-            solutionGrid1[row][col] = EMPTY_CELL;
-            console.log('Returning.');
-            // Clear previous (forward) cell's invalids since they aren't invalid anymore
-            invalids[currentCell+1] = [];
-        }
-        cellCandidate = lowestPossibleCandidate(solutionGrid1, row, col, invalids[currentCell], validInputs1)
-        console.log(`Here is cell candidate: ${cellCandidate}`);
-        if (cellCandidate !== NO_CANDIDATES) {
-            solutionGrid1[row][col] = cellCandidate;
-            currentCell++;
-            console.log('Valid spot.');
-        }
-        else {
-            console.log('No valid spots here.');
-            console.log(invalids.slice(0, currentCell+1));
-            currentCell--;
-        }
-        console.log(JSON.stringify(solutionGrid1));
-    }
-    // Solution from reversed order array
-    // TODO: Put in same while loop as above
-    // FOR NOW: Reset variables
-    currentCell = 0;
-    invalids = Array.from({length: 81}, () => []);
-    while (currentCell < 81) {
-        row = (currentCell - currentCell % 9)/9;
-        col = currentCell % 9;
-        console.log(row, col);
-        if (solutionGrid2[row][col] !== grid[row][col] && solutionGrid2[row][col] !== EMPTY_CELL) {
-            invalids[currentCell].push(solutionGrid2[row][col]);
-            solutionGrid2[row][col] = EMPTY_CELL;
-            console.log('Returning.');
-            // Clear previous (forward) cell's invalids since they aren't invalid anymore
-            invalids[currentCell+1] = [];
-        }
-        cellCandidate = lowestPossibleCandidate(solutionGrid2, row, col, invalids[currentCell], validInputs2)
-        console.log(`Here is cell candidate: ${cellCandidate}`);
-        if (cellCandidate !== NO_CANDIDATES) {
-            solutionGrid2[row][col] = cellCandidate;
-            currentCell++;
-            console.log('Valid spot.');
-        }
-        else {
-            console.log('No valid spots here.');
-            console.log(invalids.slice(0, currentCell+1));
-            currentCell--;
-        }
-        console.log(JSON.stringify(solutionGrid2));
-    }
-    // TODO: Replace below check with something more efficient
-    if (JSON.stringify(solutionGrid1) === JSON.stringify(solutionGrid2)) {
-        return true;
-    }
-    return false;
-}
-
-function checkUniqueSol(grid:number[][], diff:number) : boolean {
-    if (diff < 81-MIN_CELLS) return false;
-    console.log('checking unqie sol');
+function checkUniqueSol(grid:number[][]) : boolean {
     // Check if singular sol'n going fwd
     let fixedCellsGrid = structuredClone(grid);
     let solutionGrid1 = structuredClone(grid), solutionGrid2 = structuredClone(grid);
@@ -157,13 +77,13 @@ function checkUniqueSol(grid:number[][], diff:number) : boolean {
         // Get empty spot
         row1 = (currentCell1 - currentCell1 % 9)/9;
         col1 = currentCell1 % 9;
-        console.log(`Row1: ${row1}, Col1: ${col1}`);
+        //console.log(`Row1: ${row1}, Col1: ${col1}`);
         if (fixedCellsGrid[row1][col1] !== EMPTY_CELL) {
             if(travellingFwd) currentCell1++;
             else currentCell1--;
             continue;
         }
-        console.log(`Travelling fwd: ${travellingFwd}`);
+        //console.log(`Travelling fwd: ${travellingFwd}`);
         if (travellingFwd) invalids1[currentCell1] = [];
         travellingFwd = true;
         if (solutionGrid1[row1][col1] !== EMPTY_CELL) {
@@ -180,19 +100,20 @@ function checkUniqueSol(grid:number[][], diff:number) : boolean {
             currentCell1--;
             travellingFwd = false;
         }
+        if (currentCell1 < 0) return false;
     }
     travellingFwd = true;
     while (currentCell2 < 81) {
         // Get empty spot
         row2 = (currentCell2 - currentCell2 % 9)/9;
         col2 = currentCell2 % 9;
-        console.log(`Row2: ${row2}, Col2: ${col2}`);
+        //console.log(`Row2: ${row2}, Col2: ${col2}`);
         if (fixedCellsGrid[row2][col2] !== EMPTY_CELL) {
             if(travellingFwd) currentCell2++;
             else currentCell2--;
             continue;
         }
-        console.log(`Travelling fwd: ${travellingFwd}`);
+        //console.log(`Travelling fwd: ${travellingFwd}`);
         if (travellingFwd) invalids2[currentCell2] = [];
         travellingFwd = true;
         if (solutionGrid2[row2][col2] !== EMPTY_CELL) {
@@ -209,6 +130,7 @@ function checkUniqueSol(grid:number[][], diff:number) : boolean {
             currentCell2--;
             travellingFwd = false;
         }
+        if (currentCell2 < 0) return false;
     }
     // TODO: Combine both while loops above into a single while loop
     // TODO: Replace below check with something more efficient
@@ -234,7 +156,7 @@ export function generateSolutionGrid() : number[][] {
     let row:number;
     let col:number;
     while (currentCell < 81) {
-        shuffleArray();
+        shuffleArray(validInputs);
         row = (currentCell - currentCell % 9)/9;
         col = currentCell % 9;
         //console.log(row, col);
@@ -275,22 +197,28 @@ export function generateSolutionGrid() : number[][] {
 
 
 
-export function generateStarterGrid(solutionGrid:number[][], difficulty:number) : number[][] {
+export function generateStarterGrid(solutionGrid:number[][], cellsToRmv:number) : number[][] {
     let currentGrid = structuredClone(solutionGrid);
+    let currentCells = Array.from({length: 81}, (value, index) => index);
+    shuffleArray(currentCells);
+    if (cellsToRmv > 81-MIN_CELLS) return currentGrid;
+    let cellsRemoved:number = 0;
 
     // Remove however many cells specified in difficulty
-    for (let i = 0; i < difficulty; i++) {
+    for (let i = 0; i < cellsToRmv; i++) {
         // Remove random number
-        let removeRow:number = randomValidIndex();
-        let removeCol:number = randomValidIndex();
+        let removeRow:number = (currentCells[i] - currentCells[i] % 9)/9;
+        let removeCol:number = currentCells[i] % 9;
         currentGrid[removeRow][removeCol] = EMPTY_CELL;
 
         // Check if sudoku still solveable
-        if (!checkUniqueSol(currentGrid, difficulty)) {
+        if (!checkUniqueSol(currentGrid)) {
             currentGrid[removeRow][removeCol] = solutionGrid[removeRow][removeCol];
-            i--;
+            cellsToRmv++;
         }
-        console.log(`Inside generateStarterGrid, i is ${i}`);
+        else cellsRemoved++;
+        if (cellsRemoved > 81-MIN_CELLS || cellsToRmv > 81) return currentGrid;
+        //console.log(`Inside generateStarterGrid, i is ${i}`);
     }
 
     // Maybe: add check where if number put back 81 times, return grid
